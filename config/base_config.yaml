@@ -1,0 +1,43 @@
+dataset:
+  raw_path: data/raw
+  processed_path: data/processed
+  prepared_path: data/prepared
+  splits_file: data/splits.json
+  num_classes: 20
+  image_size: 224
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  seed: 42
+
+model:
+  name: swint # resnet18 resnet50 swint
+  pretrained: true
+
+training:
+  batch_size: 32
+  epochs: 20
+  lr: 0.001
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  freeze_backbone: true
+  save_every: 2
+  
+augmentation:
+  apply_once: true
+  debug_save: true
+
+  # Percent of training images to augment per class
+  brightness_high_pct: 0.10
+  brightness_low_pct: 0.10
+  gamma_high_pct: 0.10
+  gamma_low_pct: 0.10
+  yellow_light_pct: 0.10
+  blur_pct: 0.10
+  flip_pct: 0.10
+  crop_pct: 0.10
+
+  seeds: [11, 21, 31, 41, 51]
+
+device: cuda
